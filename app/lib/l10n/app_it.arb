@@ -251,7 +251,7 @@
   "archiveContentsSubtitle": "Un file JSON per notte, più i frammenti audio",
   "archiveContentsLine1": "Orario, categoria e confidenza di ogni evento, e le statistiche della notte.",
   "archiveContentsLine2": "I file audio (WAV) di russamento, segnali respiratori e parlato nel sonno — il suono stesso.",
-  "archiveAudioWarning": "⚠️ I file esportati contengono audio. Se la cartella è in una cartella sincronizzata, quest'audio verrà caricato anche nel cloud; con Nutstore / WebDAV è **questa app** a caricarlo. In entrambi i casi va nel tuo spazio; l'app non ha altri server. Se ti dà fastidio, disattiva «Conserva frammenti di russamento e segnali respiratori» in «Info»: da lì in poi verranno esportati solo i risultati dell'analisi, senza alcun suono.",
+  "archiveAudioWarning": "⚠️ I file esportati contengono audio. Se la cartella è in una cartella sincronizzata, quest'audio verrà caricato anche nel cloud; con Nutstore / WebDAV è **questa app** a caricarlo. In entrambi i casi va nel tuo spazio; l'app non ha altri server. Se ti dà fastidio, disattiva «Conserva frammenti di russamento e segnali respiratori» in «Info» (non verranno più registrati nuovi frammenti) e cancella quelli già registrati dall'elenco dei report con «Elimina tutti i frammenti audio»: da quel momento l'esportazione conterrà solo i risultati dell'analisi, senza alcun suono.",
   "reportViewTitle": "Report del sonno",
   "reportHeaderStart": "Iniziata il {day}/{month}/{year} alle {time}",
   "reportHeaderTotal": " · {span} in totale",

@@ -251,7 +251,7 @@
   "archiveContentsSubtitle": "Um arquivo JSON por noite, mais os trechos de áudio",
   "archiveContentsLine1": "Horário, categoria e confiança de cada evento, e as estatísticas da noite.",
   "archiveContentsLine2": "Os arquivos de áudio (WAV) de roncos, sinais respiratórios e fala durante o sono — o som em si.",
-  "archiveAudioWarning": "⚠️ Os arquivos exportados incluem áudio. Se a pasta estiver numa pasta sincronizada, esse áudio vai junto para a nuvem; com o Nutstore / WebDAV, é **este app** que envia. Nos dois casos vai para o seu próprio armazenamento; o app não tem outros servidores. Se isso te incomoda, desligue «Guardar trechos de roncos e sinais respiratórios» na aba «Sobre»: a partir daí só os resultados da análise são exportados, sem som nenhum.",
+  "archiveAudioWarning": "⚠️ Os arquivos exportados incluem áudio. Se a pasta estiver numa pasta sincronizada, esse áudio vai junto para a nuvem; com o Nutstore / WebDAV, é **este app** que envia. Nos dois casos vai para o seu próprio armazenamento; o app não tem outros servidores. Se isso te incomoda, desligue «Guardar trechos de roncos e sinais respiratórios» na aba «Sobre» (novos trechos deixam de ser gravados) e apague os já gravados na lista de relatórios com «Apagar todos os trechos de áudio»: a partir daí a exportação terá só os resultados da análise, sem som nenhum.",
   "reportViewTitle": "Relatório de sono",
   "reportHeaderStart": "Começou em {day}/{month}/{year} às {time}",
   "reportHeaderTotal": " · {span} no total",

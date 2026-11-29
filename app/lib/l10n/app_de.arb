@@ -251,7 +251,7 @@
   "archiveContentsSubtitle": "Eine JSON-Datei pro Nacht plus die Audioclips",
   "archiveContentsLine1": "Zeitpunkt, Kategorie und Konfidenz jedes Ereignisses sowie die Statistik der Nacht.",
   "archiveContentsLine2": "Die Audiodateien (WAV) von Schnarchen, Atemsignalen und Sprechen im Schlaf — der Klang selbst.",
-  "archiveAudioWarning": "⚠️ Die exportierten Dateien enthalten Audio. Liegt der Ordner in einem synchronisierten Ordner, wird dieses Audio in die Cloud mit hochgeladen; mit Nutstore / WebDAV ist es **diese App**, die hochlädt. Beides geht in deinen eigenen Speicher; die App hat keine anderen Server. Wenn dir das nicht passt, schalte in „Über“ „Schnarch- und Atemsignal-Clips behalten“ ab — dann werden nur Analyseergebnisse exportiert, ohne jeden Ton.",
+  "archiveAudioWarning": "⚠️ Die exportierten Dateien enthalten Audio. Liegt der Ordner in einem synchronisierten Ordner, wird dieses Audio in die Cloud mit hochgeladen; mit Nutstore / WebDAV ist es **diese App**, die hochlädt. Beides geht in deinen eigenen Speicher; die App hat keine anderen Server. Wenn dir das nicht passt, schalte in „Über“ „Schnarch- und Atemsignal-Clips behalten“ ab (neue Clips werden dann nicht mehr aufgenommen) und lösche die bereits aufgenommenen in der Berichtsliste über „Alle Audioclips löschen“ — danach enthält der Export nur Analyseergebnisse, ohne jeden Ton.",
   "reportViewTitle": "Schlafbericht",
   "reportHeaderStart": "Beginn {day}.{month}.{year} um {time}",
   "reportHeaderTotal": " · insgesamt {span}",
