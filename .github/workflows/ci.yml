@@ -226,6 +226,19 @@ jobs:
 
       - run: flutter pub get
 
+      # flutter_onnxruntime 的 SPM 依赖要从 download.onnxruntime.ai 下二进制包，
+      # Xcode 的 SPM 解析器在 runner 上把它判为「证书无效」（连续两次复现）。
+      # 插件同时支持 CocoaPods，这里关掉 SPM，改走 Pods 那条链路。
+      - run: flutter config --no-enable-swift-package-manager
+
+      # 留个现场：Pods 也从 onnxruntime 的下载站取二进制。失败时能分清
+      # 是网络/证书问题（这里红）还是构建问题（这里绿、构建红）。
+      - name: 检查 ORT 下载源可达性
+        run: |
+          curl -sSIL --max-time 30 \
+            https://download.onnxruntime.ai/pod-archive-onnxruntime-objc-1.28.0.zip \
+            | head -5 || true
+
       - name: 构建 iOS（不签名）
         run: flutter build ios --release --no-codesign
 
