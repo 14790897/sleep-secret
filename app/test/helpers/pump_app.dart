@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sleep_secret/l10n/app_localizations.dart';
 import 'package:sleep_secret/l10n/app_strings.dart';
+import 'package:sleep_secret/l10n/supported_locales.dart';
 import 'package:sleep_secret/ui/core/theme.dart';
 
 /// 测试里那个 `MaterialApp` 的**唯一**构造点。
@@ -33,7 +34,7 @@ Widget localizedApp({
       theme: buildAppTheme(),
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: kSupportedLocales,
       // ⚠️ 默认**关掉 ticker**。
       //
       // 录音页那颗月亮是**无限循环**的动效（呼吸 / 飘 Z），而

@@ -1215,6 +1215,38 @@ class _LanguageCard extends StatelessWidget {
               value: 'ru',
               child: Text(context.l10n.languageRussian),
             ),
+            DropdownMenuItem(
+              value: 'es',
+              child: Text(context.l10n.languageSpanish),
+            ),
+            DropdownMenuItem(
+              value: 'pt',
+              child: Text(context.l10n.languagePortuguese),
+            ),
+            DropdownMenuItem(
+              value: 'fr',
+              child: Text(context.l10n.languageFrench),
+            ),
+            DropdownMenuItem(
+              value: 'de',
+              child: Text(context.l10n.languageGerman),
+            ),
+            DropdownMenuItem(
+              value: 'ja',
+              child: Text(context.l10n.languageJapanese),
+            ),
+            DropdownMenuItem(
+              value: 'ko',
+              child: Text(context.l10n.languageKorean),
+            ),
+            DropdownMenuItem(
+              value: 'it',
+              child: Text(context.l10n.languageItalian),
+            ),
+            DropdownMenuItem(
+              value: 'vi',
+              child: Text(context.l10n.languageVietnamese),
+            ),
           ],
           onChanged: (v) => controller.setLocale(
             v == null || v == system ? null : Locale(v),

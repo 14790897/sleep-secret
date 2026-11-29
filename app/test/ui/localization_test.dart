@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sleep_secret/domain/models/recording_session.dart';
 import 'package:sleep_secret/l10n/app_localizations.dart';
+import 'package:sleep_secret/l10n/supported_locales.dart';
 import 'package:sleep_secret/domain/models/sleep_category.dart';
 import 'package:sleep_secret/domain/models/sound_event.dart';
 import 'package:sleep_secret/ui/features/home/views/home_view.dart';
@@ -33,7 +34,7 @@ import '../helpers/pump_app.dart';
 /// 光有结构检查不够——直接写死在代码里、根本没进 ARB 的中文它抓不到。
 /// 光有渲染检查也不够——它只能覆盖被渲染到的地方。
 void main() {
-  group('两份 ARB 的 key 必须一一对应', () {
+  group('每种语言的 ARB 都要和中文模板一一对应', () {
     /// 读一份 arb，去掉 `@@locale` 和 `@key` 这类元数据，只留真正的文案 key。
     Set<String> keysOf(String path) {
       final raw = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -42,30 +43,41 @@ void main() {
           .toSet();
     }
 
-    test('英文没有漏翻，也没有多出来', () {
+    test('除中文模板外，每种语言都不缺、不多', () {
       final zh = keysOf('lib/l10n/app_zh.arb');
-      final en = keysOf('lib/l10n/app_en.arb');
-
-      expect(zh.difference(en), isEmpty,
-          reason: '这些 key 只有中文、没有英文，英文用户会看到中文：'
-              '${zh.difference(en)}');
-      expect(en.difference(zh), isEmpty,
-          reason: '这些 key 只在英文里有，中文那份缺了（模板是中文）：'
-              '${en.difference(zh)}');
       expect(zh, isNotEmpty, reason: '一个 key 都没有，多半是路径读错了');
-    });
 
-    test('俄语没有漏翻，也没有多出来', () {
-      final zh = keysOf('lib/l10n/app_zh.arb');
-      final ru = keysOf('lib/l10n/app_ru.arb');
+      final files = Directory('lib/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((f) =>
+              RegExp(r'app_[a-z]{2}\.arb$').hasMatch(f.path) &&
+              !f.path.endsWith('app_zh.arb'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
+      expect(files, isNotEmpty,
+          reason: '一份其他语言的 arb 都没找到，多半是路径读错了');
 
-      expect(zh.difference(ru), isEmpty,
-          reason: '这些 key 只有中文、没有俄语，俄语用户会看到中文：'
-              '${zh.difference(ru)}');
-      expect(ru.difference(zh), isEmpty,
-          reason: '这些 key 只在俄语里有，中文那份缺了（模板是中文）：'
-              '${ru.difference(zh)}');
-      expect(ru, isNotEmpty, reason: '一个 key 都没有，多半是路径读错了');
+      final problems = <String>[];
+      for (final file in files) {
+        final name = file.uri.pathSegments.last;
+        final keys = keysOf(file.path);
+        if (keys.isEmpty) {
+          problems.add('$name：一个 key 都没有');
+          continue;
+        }
+        final missing = zh.difference(keys);
+        final extra = keys.difference(zh);
+        if (missing.isNotEmpty) {
+          problems.add('$name 缺 ${missing.length} 个（用户会看到中文）：'
+              '${missing.take(5).join(', ')}');
+        }
+        if (extra.isNotEmpty) {
+          problems.add('$name 多 ${extra.length} 个（模板里没有）：'
+              '${extra.take(5).join(', ')}');
+        }
+      }
+      expect(problems, isEmpty, reason: problems.join('\n'));
     });
   });
 
@@ -164,6 +176,24 @@ void main() {
           reason: '切到俄语了，中文那份不该还在');
     });
 
+    testWidgets('每种新语言下底部导航都是该语言的', (tester) async {
+      const expected = {
+        'es': ['Sueño', 'Informes', 'Acerca de'],
+        'pt': ['Sono', 'Relatórios', 'Sobre'],
+        'fr': ['Sommeil', 'Rapports', 'À propos'],
+        'de': ['Schlaf', 'Berichte', 'Über'],
+        'it': ['Sonno', 'Report', 'Info'],
+        'ja': ['睡眠', 'レポート', 'このアプリ'],
+        'ko': ['수면', '리포트', '정보'],
+        'vi': ['Giấc ngủ', 'Báo cáo', 'Giới thiệu'],
+      };
+      for (final entry in expected.entries) {
+        await pumpAbout(tester, entry.key);
+        expect(navLabels(tester), containsAll(entry.value),
+            reason: '${entry.key} 的底部导航不对');
+      }
+    });
+
     testWidgets('语言是单行下拉，未展开时只显示当前选择', (tester) async {
       await pumpAbout(tester, 'zh');
 
@@ -182,13 +212,10 @@ void main() {
     });
 
     testWidgets('系统语言不在支持列表里时，回退到英文', (tester) async {
-      // ⚠️ supportedLocales 的顺序是**代码生成时按 arb 文件名排的**（en, ru, zh），
-      // 不是我们定的。但落点正好是对的：中文用户匹配 zh，其余语言落到 en
-      // ——那正是这个 App 想要的国际回退。
-      //
-      // 这条断言把它钉住：哪天加了新语言、生成顺序变了，
-      // 会有人立刻发现，而不是等一个德国用户来报「界面怎么变中文了」。
-      await pumpAbout(tester, 'de');
+      // ⚠️ 生成的 supportedLocales 是按 arb 文件名排的（de 排在最前），
+      // 直接用它的话土耳其用户会看到德语。kSupportedLocales 把英文钉在
+      // 第一位，这条断言把它钉住：哪天有人换回生成的顺序，会立刻红。
+      await pumpAbout(tester, 'tr');
 
       expect(find.text('Sleep'), findsOneWidget);
       expect(find.text('睡眠'), findsNothing);
@@ -298,7 +325,7 @@ void main() {
         builder: (context, _) => MaterialApp(
           locale: locale.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
+          supportedLocales: kSupportedLocales,
           // 关掉 ticker：录音页的月亮是无限动画，pumpAndSettle 会永远等不到静止。
           // 这条测的是语言切换，跟动效无关。
           home: TickerMode(
