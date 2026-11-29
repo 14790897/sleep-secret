@@ -217,6 +217,10 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 构建步骤会执行 PR 里的代码；工作区里留着 token 就等于让它能读到。
+          # release.yml / docs.yml 也是这么设的。
+          persist-credentials: false
 
       - uses: subosito/flutter-action@v2
         with:
