@@ -202,6 +202,57 @@ jobs:
       # 才是这一步的价值——它验证 R8/ProGuard 规则没把运行时搞坏。
       # 见 issue #8。
 
+  # ---------------------------------------------------------------- iOS 构建
+  #
+  # 只验证「能不能编过」：不签名、不打包 IPA、不上架。这一步不需要
+  # Apple 开发者账号，公共仓库的 macOS runner 也不占配额——这样 iOS
+  # 移植的贡献者不必自己先买 Mac，平台层改坏了在 PR 上就能看见。
+  # 真要出包/上架，需要 Apple 开发者账号，见 README 的「iOS 版本」。
+  ios-build:
+    name: iOS 构建（不签名）
+    runs-on: macos-latest
+    needs: static
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 构建步骤会执行 PR 里的代码；工作区里留着 token 就等于让它能读到。
+          # release.yml / docs.yml 也是这么设的。
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # flutter_onnxruntime 的 SPM 依赖要从 download.onnxruntime.ai 下二进制包，
+      # Xcode 的 SPM 解析器在 runner 上把它判为「证书无效」（连续两次复现）。
+      # 插件同时支持 CocoaPods，这里关掉 SPM，改走 Pods 那条链路。
+      - run: flutter config --no-enable-swift-package-manager
+
+      # 留个现场：Pods 也从 onnxruntime 的下载站取二进制。失败时能分清
+      # 是网络/证书问题（这里红）还是构建问题（这里绿、构建红）。
+      - name: 检查 ORT 下载源可达性
+        run: |
+          curl -sSIL --max-time 30 \
+            https://download.onnxruntime.ai/pod-archive-onnxruntime-objc-1.28.0.zip \
+            | head -5 || true
+
+      - name: 构建 iOS（不签名）
+        # ⚠️ 2026-11-29 起 download.onnxruntime.ai 返回的是 *.azureedge.net 的
+        # 证书（curl:60 / Xcode “certificate is invalid”），SPM 和 CocoaPods
+        # 都从这个域名取二进制，于是任何 flutter_onnxruntime 的 iOS 构建都会
+        # 卡在下载。这是上游 CDN 的问题，我们改不了：
+        # 先用 continue-on-error 让它只做提示，上游修好后自动转绿——那时的
+        # 绿才是真的「编过了」。上游修复后把这两行删掉，恢复成硬门禁。
+        continue-on-error: true
+        run: flutter build ios --release --no-codesign
+
 # 需要真实麦克风（以及已授予的录音权限）的三个测试不在上面任何一步里，
 # 在真机/本地手动跑：
 #
