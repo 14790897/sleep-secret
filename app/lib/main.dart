@@ -23,6 +23,7 @@ import 'data/services/session_database.dart';
 import 'domain/models/recording_session.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/app_strings.dart';
+import 'l10n/supported_locales.dart';
 import 'ui/core/l10n/l10n_context.dart';
 import 'ui/core/theme.dart';
 import 'ui/features/archive/view_models/archive_view_model.dart';
@@ -46,13 +47,14 @@ Future<void> main() async {
 
 /// 按系统语言加载那份"给后台用的"文案。
 ///
-/// 系统语言不在支持列表里时退回第一个支持的（中文）——和 `MaterialApp`
-/// 的解析规则保持一致，不然会出现「界面中文、通知栏英文」这种错位。
+/// 系统语言不在支持列表里时退回 [kSupportedLocales] 的第一个（英文）——
+/// 和 `MaterialApp` 的解析规则保持一致，不然会出现「界面英文、通知栏中文」
+/// 这种错位。
 Future<AppLocalizations> _loadAppStrings() {
   final locale = WidgetsBinding.instance.platformDispatcher.locale;
   final resolved = AppLocalizations.delegate.isSupported(locale)
       ? locale
-      : AppLocalizations.supportedLocales.first;
+      : kSupportedLocales.first;
   return AppLocalizations.delegate.load(resolved);
 }
 
@@ -231,7 +233,7 @@ class _SleepSecretAppState extends State<SleepSecretApp> {
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: kSupportedLocales,
       builder: (context, child) => _SyncAppStrings(child: child!),
       // null = 跟随系统。**这个默认值不能改**：钉死成某个语言的话，
       // 用户换系统语言时 App 就不跟着变了。
