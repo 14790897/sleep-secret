@@ -40,6 +40,12 @@ Project introduction for the competition (Chinese): [COMPETITION.md](COMPETITION
 
 On first launch, grant **microphone** and **notification** permissions. On Xiaomi/Huawei-style ROMs you also need to set the battery saver to "no restrictions", allow autostart, and lock the app in the recent-apps list — otherwise the system may kill the recording overnight and you'll wake up to an empty report.
 
+## iOS
+
+**There is no iOS release yet.** The code is Flutter, and the on-device inference library (`flutter_onnxruntime`) declares iOS support; what's missing is the iOS platform layer (background audio and permission configuration), an iPhone for overnight real-device testing, and the $99/year Apple Developer Program membership that App Store distribution requires.
+
+The repo already ships the `app/ios/` project scaffold and an **unsigned** iOS build check in CI (`flutter build ios --no-codesign` — macOS runners are free for public repos), so a porter doesn't need to buy a Mac first. **A maintainer with an Apple Developer account is welcome to take this on** — open an issue and we'll fill in the platform layer together.
+
 ## What it does
 
 Tap once before bed, tap again in the morning, and the report for that night **opens automatically**:

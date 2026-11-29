@@ -202,6 +202,33 @@ jobs:
       # 才是这一步的价值——它验证 R8/ProGuard 规则没把运行时搞坏。
       # 见 issue #8。
 
+  # ---------------------------------------------------------------- iOS 构建
+  #
+  # 只验证「能不能编过」：不签名、不打包 IPA、不上架。这一步不需要
+  # Apple 开发者账号，公共仓库的 macOS runner 也不占配额——这样 iOS
+  # 移植的贡献者不必自己先买 Mac，平台层改坏了在 PR 上就能看见。
+  # 真要出包/上架，需要 Apple 开发者账号，见 README 的「iOS 版本」。
+  ios-build:
+    name: iOS 构建（不签名）
+    runs-on: macos-latest
+    needs: static
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: 构建 iOS（不签名）
+        run: flutter build ios --release --no-codesign
+
 # 需要真实麦克风（以及已授予的录音权限）的三个测试不在上面任何一步里，
 # 在真机/本地手动跑：
 #
