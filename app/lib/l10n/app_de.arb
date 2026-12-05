@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Danach lässt sich diese Nacht nicht mehr anhören, aber Ereignisse, Zeitachse und Statistik bleiben. Nicht rückgängig zu machen.",
   "reportClipsDeleted": "Die Clips dieser Nacht wurden gelöscht; die Berichtsdaten bleiben erhalten.",
   "reportClipsSubtitle": "Abschnitte: {count} · {duration}, zum Anhören tippen",
+  "reportClipsCappedNote": "Clips über {minutes} Min. behalten nur die ersten {minutes} Min. (insgesamt {count}).",
   "clipPlayerClose": "Schließen",
   "clipPlayerPeak": "Spitze {db} dBFS",
   "clipPlayerUnreadable": "Dieses Audio ist nicht lesbar — die Datei ist vielleicht nicht mehr da",

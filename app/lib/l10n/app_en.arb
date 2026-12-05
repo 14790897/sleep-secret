@@ -287,6 +287,7 @@
   "deleteClipsConfirmBody": "You won't be able to listen to this night again, but the events, timeline and statistics are kept. This cannot be undone.",
   "reportClipsDeleted": "The clips for this night have been deleted; the report data is still here.",
   "reportClipsSubtitle": "{count} clips · {duration}, tap to listen",
+  "reportClipsCappedNote": "Clips longer than {minutes} min keep only their first {minutes} min ({count} such clips).",
   "clipPlayerClose": "Close",
   "clipPlayerPeak": "Peak {db} dBFS",
   "clipPlayerUnreadable": "This clip can't be read — the file may be gone",

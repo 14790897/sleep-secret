@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Después de borrarlos no podrás escuchar esta noche, pero los eventos, la línea de tiempo y las estadísticas se conservan. No se puede deshacer.",
   "reportClipsDeleted": "Fragmentos de esta noche borrados; los datos del informe se conservan.",
   "reportClipsSubtitle": "Segmentos: {count} · {duration}, toca para escuchar",
+  "reportClipsCappedNote": "Los fragmentos de más de {minutes} min solo conservan los primeros {minutes} min ({count} en total).",
   "clipPlayerClose": "Cerrar",
   "clipPlayerPeak": "Pico {db} dBFS",
   "clipPlayerUnreadable": "Este audio no se puede leer: puede que el archivo ya no esté",

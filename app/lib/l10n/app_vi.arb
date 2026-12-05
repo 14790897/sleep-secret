@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Sau khi xóa sẽ không nghe lại được đêm này, nhưng sự kiện, dòng thời gian và thống kê vẫn còn. Không thể hoàn tác.",
   "reportClipsDeleted": "Đã xóa đoạn ghi của đêm này; dữ liệu báo cáo vẫn còn.",
   "reportClipsSubtitle": "Tổng {count} đoạn · {duration}, nhấn để nghe",
+  "reportClipsCappedNote": "Các đoạn dài hơn {minutes} phút chỉ giữ {minutes} phút đầu ({count} đoạn).",
   "clipPlayerClose": "Đóng",
   "clipPlayerPeak": "Đỉnh {db} dBFS",
   "clipPlayerUnreadable": "Không đọc được âm thanh này — có thể tệp không còn nữa",

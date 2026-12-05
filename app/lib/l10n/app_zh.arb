@@ -777,6 +777,14 @@
       }
     }
   },
+  "reportClipsCappedNote": "超过 {minutes} 分钟的段落只保留开头 {minutes} 分钟（共 {count} 段）。",
+  "@reportClipsCappedNote": {
+    "description": "录音片段卡：有事件超过单段上限（20 分钟）时提示。超过的段只保留开头，副标题的「能听 X」已按上限算过，这句解释差值。",
+    "placeholders": {
+      "count": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
   "clipPlayerClose": "关闭",
   "clipPlayerPeak": "峰值 {db} dBFS",
   "@clipPlayerPeak": {

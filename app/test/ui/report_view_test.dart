@@ -564,6 +564,30 @@ void main() {
       expect(find.text('共 2 段 · 50 秒，点一下试听'), findsOneWidget);
     });
 
+    testWidgets('超过 20 分钟的段按上限算，并明说只保留了开头', (tester) async {
+      // 真实数据里出现过一段 1947 秒的鼾声；片段上限是 20 分钟（1200 秒）。
+      // 旧实现把事件跨度直接相加，副标题会写成「32 分」，比能听的多出 12 分。
+      clipStore.saved['sess/long.wav'] = Float32List(10);
+      final session = buildSession(events: [
+        event(
+            label: SleepCategory.snore,
+            start: 1750,
+            duration: 1947,
+            snore: 0.95,
+            clipPath: 'sess/long.wav'),
+      ]);
+      await pumpReport(tester, session);
+
+      expect(find.text('共 1 段 · 20 分，点一下试听'), findsOneWidget,
+          reason: '1947 秒的段实际只能听到 1200 秒');
+      expect(find.text('超过 20 分钟的段落只保留开头 20 分钟（共 1 段）。'),
+          findsOneWidget,
+          reason: '截断必须明说，否则用户以为 1947 秒整段都在');
+      expect(inCard(ReportKeys.snoreClips, find.text('1947s')), findsNothing,
+          reason: '行里显示的也该是能听到的长度');
+      expect(inCard(ReportKeys.snoreClips, find.text('1200s')), findsOneWidget);
+    });
+
     testWidgets('排在「事件明细」前面', (tester) async {
       // 这张卡存在的意义就是**不用翻**。放到最后一张等于没做。
       await pumpReport(tester, mixed());
