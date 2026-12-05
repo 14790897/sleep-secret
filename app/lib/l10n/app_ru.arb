@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Прослушать эту ночь больше не получится, но события, таймлайн и статистика сохранятся. Отменить это нельзя.",
   "reportClipsDeleted": "Фрагменты за эту ночь удалены; данные отчёта на месте.",
   "reportClipsSubtitle": "Фрагментов: {count} · {duration}, нажмите, чтобы послушать",
+  "reportClipsCappedNote": "Фрагменты длиннее {minutes} мин сохраняют только первые {minutes} мин (таких: {count}).",
   "clipPlayerClose": "Закрыть",
   "clipPlayerPeak": "Пик {db} dBFS",
   "clipPlayerUnreadable": "Этот фрагмент не читается — возможно, файл удалён",

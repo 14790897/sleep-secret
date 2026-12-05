@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Après suppression, cette nuit ne sera plus écoutable, mais les événements, la chronologie et les statistiques restent. Irréversible.",
   "reportClipsDeleted": "Les extraits de cette nuit sont supprimés ; les données du rapport sont conservées.",
   "reportClipsSubtitle": "Séquences : {count} · {duration}, touchez pour écouter",
+  "reportClipsCappedNote": "Les extraits de plus de {minutes} min ne gardent que les {minutes} premières minutes ({count} au total).",
   "clipPlayerClose": "Fermer",
   "clipPlayerPeak": "Pic {db} dBFS",
   "clipPlayerUnreadable": "Cet audio est illisible — le fichier n'est peut-être plus là",

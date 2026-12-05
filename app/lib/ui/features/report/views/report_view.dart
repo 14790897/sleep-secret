@@ -780,11 +780,19 @@ class _ClipListCard extends StatelessWidget {
       );
     }
 
-    // 这张卡只列整段保留的片段（鼾声/梦话），总和就是能听到的总长。
+    // 这张卡只列整段保留的片段（鼾声/梦话）。总和按**真正能听到的长度**
+    // 汇总：超过 [kDefaultMaxEventClipSeconds] 的段只保留开头那一段，
+    // 按事件跨度相加会把听不到的部分也算进去（1947 秒的段实际只有 1200 秒）。
     final totalSeconds = clipIndexes.fold<double>(
       0,
-      (sum, i) => sum + events[i].durationSeconds,
+      (sum, i) => sum +
+          (events[i].durationSeconds > kDefaultMaxEventClipSeconds
+              ? kDefaultMaxEventClipSeconds
+              : events[i].durationSeconds),
     );
+    final cappedCount = clipIndexes
+        .where((i) => events[i].durationSeconds > kDefaultMaxEventClipSeconds)
+        .length;
 
     return SectionCard(
       key: ReportKeys.snoreClips,
@@ -800,13 +808,30 @@ class _ClipListCard extends StatelessWidget {
             _InlineError(message: viewModel.error!.message(context)),
             const SizedBox(height: 10),
           ],
+          // 触顶的段必须明说：副标题里的「能听 X」已经按上限算过，
+          // 但用户看到某一行写着 1947 秒时会以为整段都在。
+          if (cappedCount > 0) ...[
+            Text(
+              context.l10n.reportClipsCappedNote(
+                cappedCount,
+                (kDefaultMaxEventClipSeconds / 60).round(),
+              ),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: AppColors.textDim,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           for (final i in clipIndexes)
             _EventRow(
               key: ReportKeys.clipRow(i),
               event: events[i],
               // 这张卡是「能听的录音」：显示的应该是音频长度，
-              // 和副标题「可听 X」同一口径。
-              seconds: events[i].durationSeconds,
+              // 和副标题「可听 X」同一口径——触顶的段显示上限，不是跨度。
+              seconds: events[i].durationSeconds > kDefaultMaxEventClipSeconds
+                  ? kDefaultMaxEventClipSeconds
+                  : events[i].durationSeconds,
               startedAt: viewModel.session.startedAt,
               isPlaying: viewModel.isPlaying(i),
               isLoading: viewModel.isLoading(i),

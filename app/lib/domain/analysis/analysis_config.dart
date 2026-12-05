@@ -23,6 +23,13 @@ import '../models/sound_event.dart';
 /// 3 秒；如果将来改窗口长度，回填逻辑要重新评估。
 const double kDefaultWindowSeconds = 3.0;
 
+/// 单个事件片段最长保留多少秒（20 分钟，给失控情况兜底）。
+///
+/// 超过它的段只保留开头这一段。**界面汇总「能听多久」时必须按这个上限
+/// 截断**：事件跨度 1947 秒的段，实际能听到的只有 1200 秒，按跨度相加
+/// 会把听不到的 747 秒也算进去。
+const double kDefaultMaxEventClipSeconds = 1200.0;
+
 class AnalysisConfig {
   const AnalysisConfig({
     this.sampleRate = 16000,
@@ -43,7 +50,7 @@ class AnalysisConfig {
     this.diagnosticClipSeconds,
     this.diagnosticClipNightCapBytes,
     this.clipPaddingSeconds = 1.0,
-    this.maxEventClipSeconds = 1200.0, // 20 分钟，给失控情况兜底
+    this.maxEventClipSeconds = kDefaultMaxEventClipSeconds,
     this.clipBufferSeconds = 60.0,
   });
 

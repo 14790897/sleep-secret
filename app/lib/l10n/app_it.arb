@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Dopo l'eliminazione non potrai più ascoltare questa notte, ma eventi, cronologia e statistiche restano. Non si può annullare.",
   "reportClipsDeleted": "I frammenti di questa notte sono stati eliminati; i dati del report restano.",
   "reportClipsSubtitle": "Segmenti: {count} · {duration}, tocca per ascoltare",
+  "reportClipsCappedNote": "I frammenti più lunghi di {minutes} min conservano solo i primi {minutes} min ({count} in tutto).",
   "clipPlayerClose": "Chiudi",
   "clipPlayerPeak": "Picco {db} dBFS",
   "clipPlayerUnreadable": "Questo audio non è leggibile — il file potrebbe non esserci più",

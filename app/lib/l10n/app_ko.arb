@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "삭제하면 이 밤은 더 이상 들을 수 없지만 이벤트·타임라인·통계는 남습니다. 되돌릴 수 없습니다.",
   "reportClipsDeleted": "이 밤의 녹음 클립을 삭제했습니다. 리포트 데이터는 남아 있습니다.",
   "reportClipsSubtitle": "총 {count}구간 · {duration}, 탭하여 재생",
+  "reportClipsCappedNote": "{minutes}분을 넘는 클립은 앞부분 {minutes}분만 저장합니다({count}개).",
   "clipPlayerClose": "닫기",
   "clipPlayerPeak": "피크 {db} dBFS",
   "clipPlayerUnreadable": "이 오디오를 읽을 수 없습니다 — 파일이 더 이상 없을 수 있습니다",

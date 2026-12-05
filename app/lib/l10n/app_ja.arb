@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "削除するとこの夜は再生できなくなりますが、イベント・タイムライン・統計は残ります。元に戻せません。",
   "reportClipsDeleted": "この夜の録音クリップを削除しました。レポートのデータは残っています。",
   "reportClipsSubtitle": "全 {count} 区間 · {duration}、タップで再生",
+  "reportClipsCappedNote": "{minutes} 分を超えるクリップは先頭 {minutes} 分だけを保存します（{count} 件）。",
   "clipPlayerClose": "閉じる",
   "clipPlayerPeak": "ピーク {db} dBFS",
   "clipPlayerUnreadable": "この音声を読み取れません——ファイルがもうない可能性があります",

@@ -277,6 +277,7 @@
   "deleteClipsConfirmBody": "Depois de apagar, não dá mais para ouvir esta noite, mas eventos, linha do tempo e estatísticas são mantidos. Não dá para desfazer.",
   "reportClipsDeleted": "Os trechos desta noite foram apagados; os dados do relatório foram mantidos.",
   "reportClipsSubtitle": "Segmentos: {count} · {duration}, toque para ouvir",
+  "reportClipsCappedNote": "Trechos com mais de {minutes} min guardam apenas os primeiros {minutes} min ({count} no total).",
   "clipPlayerClose": "Fechar",
   "clipPlayerPeak": "Pico {db} dBFS",
   "clipPlayerUnreadable": "Este áudio não pode ser lido — o arquivo pode não estar mais aqui",
