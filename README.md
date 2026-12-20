@@ -36,7 +36,7 @@
 <a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a> <a href="https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
 - **F-Droid（推荐）**：<https://f-droid.org/packages/com.sleepsecret.sleep_secret/>。F-Droid 版与 GitHub 版**使用同一签名**，可以互相覆盖升级、不会丢数据；但 F-Droid 的索引更新有延迟，版本可能比 Releases 慢几天。
-- **Google Play**：<https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret>。Play 版与 F-Droid / GitHub 版**使用同一签名**，可以互相覆盖升级、不会丢数据；但上架审核需要时间，Play 上的版本可能比 Releases 慢几天。
+- **Google Play**：<https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret>。Play 版与 F-Droid / GitHub 版**使用同一签名**，但版本号口径不同：Play 版是基号（23501），GitHub / F-Droid 的分架构包是 `基号 ×10 + ABI 位`（arm64 为 235012）。所以**从分架构包换成 Play 版会被系统当作降级拒绝安装**——先在「关于 → 数据导出」导出记录，卸载旧版再装 Play 版并导入；反向从 Play 版换到分架构包（版本号更大）可直接覆盖升级。上架审核需要时间，Play 上的版本可能比 Releases 慢几天。
 - **GitHub Releases**：到 [Releases](https://github.com/14790897/sleep-secret/releases) 下载最新一版的
 `app-arm64-v8a-release.apk`（绝大多数手机是这个架构），直接安装。除 F-Droid 和 Google Play 外没有上架其他应用商店，
 从 GitHub 安装需要允许「安装未知来源应用」。

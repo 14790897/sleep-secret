@@ -10,9 +10,14 @@ switch between them with an in-place upgrade and keep your data. F-Droid's index
 updates with a delay, so its version may lag the Releases page by a few days.
 
 **Google Play**: <https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret>.
-The Play build uses the **same signing key** as the F-Droid / GitHub builds, so you
-can switch between them with an in-place upgrade and keep your data. Review takes
-time, so the Play version may lag the Releases page by a few days.
+The Play build uses the **same signing key** as the F-Droid / GitHub builds, but the
+version codes differ: Play uses the base code (23501) while the per-ABI GitHub /
+F-Droid APKs use `base × 10 + ABI bit` (235012 for arm64). So installing the Play
+build over a per-ABI APK is **rejected as a downgrade** — export your data first
+("About → Export data"), uninstall, then install the Play build and import the
+backup. Going the other way (Play → per-ABI APK, which has the higher version code)
+works as a normal in-place upgrade. Review takes time, so the Play version may lag
+the Releases page by a few days.
 
 You can also download the latest APK from
 [Releases](https://github.com/14790897/sleep-secret/releases):
