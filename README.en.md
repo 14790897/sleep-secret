@@ -10,7 +10,7 @@ The only exception is if **you** set up Nutstore / WebDAV on the export page —
 
 <sub>[English](README.en.md) · [中文](README.md)</sub>
 
-<a href="https://github.com/14790897/sleep-secret/actions/workflows/ci.yml"><img src="https://github.com/14790897/sleep-secret/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/14790897/sleep-secret/releases"><img src="https://img.shields.io/github/v/release/14790897/sleep-secret" alt="Latest release"></a> <a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://img.shields.io/f-droid/v/com.sleepsecret.sleep_secret" alt="F-Droid version"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/14790897/sleep-secret" alt="License"></a>
+<a href="https://github.com/14790897/sleep-secret/actions/workflows/ci.yml"><img src="https://github.com/14790897/sleep-secret/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/14790897/sleep-secret/releases"><img src="https://img.shields.io/github/v/release/14790897/sleep-secret" alt="Latest release"></a> <a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://img.shields.io/f-droid/v/com.sleepsecret.sleep_secret" alt="F-Droid version"></a> <a href="https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret"><img src="https://img.shields.io/badge/Google%20Play-available-3DDC84?logo=googleplay&logoColor=white" alt="Google Play"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/14790897/sleep-secret" alt="License"></a>
 
 **Docs**: <https://mygithub.sixiangjia.de/sleep-secret/en/> ([Guide](https://mygithub.sixiangjia.de/sleep-secret/en/guide/) · [Reading the report](https://mygithub.sixiangjia.de/sleep-secret/en/report/) · [Data & privacy](https://mygithub.sixiangjia.de/sleep-secret/en/privacy/))
 
@@ -33,10 +33,11 @@ Project introduction for the competition (Chinese): [COMPETITION.md](COMPETITION
 
 ## Install
 
-<a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
+<a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a> <a href="https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
 - **F-Droid (recommended)**: <https://f-droid.org/packages/com.sleepsecret.sleep_secret/>. The F-Droid build uses the **same signing key** as the GitHub release, so you can switch between them with an in-place upgrade and keep your data. F-Droid's index updates with a delay, so its version may lag the Releases page by a few days.
-- **GitHub Releases**: download the latest `app-arm64-v8a-release.apk` from [Releases](https://github.com/14790897/sleep-secret/releases) (that's the right ABI for almost every modern phone) and install it directly. It isn't on any other app store, so installing from GitHub means allowing "install unknown apps".
+- **Google Play**: <https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret>. The Play build uses the **same signing key** as the F-Droid / GitHub builds, but the version codes differ: Play uses the base code (23501) while the per-ABI GitHub / F-Droid APKs use `base × 10 + ABI bit` (235012 for arm64). So installing the Play build over a per-ABI APK is **rejected as a downgrade** — export your data first ("About → Export data"), uninstall, then install the Play build and import the backup. Going the other way (Play → per-ABI APK, which has the higher version code) works as a normal in-place upgrade. Review takes time, so the Play version may lag the Releases page by a few days.
+- **GitHub Releases**: download the latest `app-arm64-v8a-release.apk` from [Releases](https://github.com/14790897/sleep-secret/releases) (that's the right ABI for almost every modern phone) and install it directly. It isn't on any other app store besides F-Droid and Google Play, so installing from GitHub means allowing "install unknown apps".
 
 On first launch, grant **microphone** and **notification** permissions. On Xiaomi/Huawei-style ROMs you also need to set the battery saver to "no restrictions", allow autostart, and lock the app in the recent-apps list — otherwise the system may kill the recording overnight and you'll wake up to an empty report.
 

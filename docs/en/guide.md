@@ -2,12 +2,22 @@
 
 ## Installing
 
-<a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
+<a href="https://f-droid.org/packages/com.sleepsecret.sleep_secret/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a> <a href="https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
 **F-Droid (recommended)**: <https://f-droid.org/packages/com.sleepsecret.sleep_secret/>.
 The F-Droid build uses the **same signing key** as the GitHub release, so you can
 switch between them with an in-place upgrade and keep your data. F-Droid's index
 updates with a delay, so its version may lag the Releases page by a few days.
+
+**Google Play**: <https://play.google.com/store/apps/details?id=com.sleepsecret.sleep_secret>.
+The Play build uses the **same signing key** as the F-Droid / GitHub builds, but the
+version codes differ: Play uses the base code (23501) while the per-ABI GitHub /
+F-Droid APKs use `base × 10 + ABI bit` (235012 for arm64). So installing the Play
+build over a per-ABI APK is **rejected as a downgrade** — export your data first
+("About → Export data"), uninstall, then install the Play build and import the
+backup. Going the other way (Play → per-ABI APK, which has the higher version code)
+works as a normal in-place upgrade. Review takes time, so the Play version may lag
+the Releases page by a few days.
 
 You can also download the latest APK from
 [Releases](https://github.com/14790897/sleep-secret/releases):
@@ -18,7 +28,7 @@ You can also download the latest APK from
 | `app-armeabi-v7a-release.apk` | Older 32-bit devices |
 | `app-x86_64-release.apk` | Emulators |
 
-The app is not on any other app store, so installing from GitHub means allowing
+The app is not on any other app store besides Google Play and F-Droid, so installing from GitHub means allowing
 installs from unknown sources. The APKs are split per CPU architecture for size:
 one universal APK would be about 68 MB, each split is 25–29 MB.
 
